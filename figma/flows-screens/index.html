@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga app: flows and screens (v1 draft)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1a36;--ink:#f1ece4;--mute:#bdb6cc;--card:#faf6ef;--cardink:#2a2433;--soft:#5a5163;--acc:#f0a93b;--line:#3a3663}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:48px max(4vw,16px) 64px}
+h1{font:600 48px/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 32px/1.1 "Cormorant Garamond",Georgia,serif;margin:48px 0 8px}
+h3{font:600 22px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 8px;color:var(--cardink)}
+.lede{color:var(--mute);max-width:72ch;margin:0 0 6px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.guess{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#f0a93b33;color:#f0a93b;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.card .guess{background:#f3e0bd;color:#7a3f12}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--cardink);border-radius:14px;padding:18px 20px;box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+.card p,.card li{font-size:15px;margin:0}
+.card ol,.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.card.core{outline:3px solid var(--acc);outline-offset:3px}
+.num{font:600 13px Karla,sans-serif;color:#7a3f12;letter-spacing:.06em;text-transform:uppercase}
+.small{font-size:14px;color:var(--soft);margin-top:8px!important}
+/* screen map */
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:center;margin-top:16px}
+.node{background:var(--card);color:var(--cardink);border-radius:12px;padding:12px;text-align:center;font-weight:600;font-size:15px;position:relative}
+.node small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.node.core{outline:3px solid var(--acc);outline-offset:2px}
+.arrow{color:var(--acc);text-align:center;font-size:22px}
+.maprow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1.3fr 30px 1fr;align-items:center;gap:6px}
+.side{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);color:var(--cardink);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 14px;vertical-align:top;border-bottom:1px solid #e6dccb}
+th{background:#efe6d6;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+tr:last-child td{border-bottom:0}
+.qs{counter-reset:q}
+.qs .card{position:relative}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Flows and screens (v1 draft)</h1>
+<p class="lede">Version 1 does one job well: a teacher generates a vetted ~60 minute class around a suggested peak pose, then reshapes it by hand on a 3D card table. Everything else in v1 exists to support that job.</p>
+<p class="meta">Draft of 5 December 2026 · <span class="guess">guess</span> marks an assumption, not Siray's answer · Source doc: claude.ai/artifact/R72PcYe3AFFHm8P8rDFnhk</p>
+
+<h2>Building blocks</h2>
+<p class="lede">Five things make up the app. Every screen is a way of looking at or changing one of them.</p>
+<div class="grid g3" style="margin-top:14px">
+<div class="card"><h3>Pose card</h3><p>Animated illustration, English and Sanskrit name, family, intensity tags, chakra, bandhas, focus points, three kinds of cue, regressions, progressions, watch-outs, counter poses, transitions, sources.</p><p class="small">50 cards in v1, reused in every class.</p></div>
+<div class="card"><h3>Pose deep page</h3><p>Origin, myth, Sanskrit meaning, spiritual meaning, muscles worked and stretched, common mistakes, citations.</p><p class="small">The "learn more" layer behind each card.</p></div>
+<div class="card"><h3>Class plan</h3><p>Title, date, length, level and room notes, slider settings, peak pose, sections in order.</p><p class="small">Saved, editable, printable.</p></div>
+<div class="card"><h3>Section</h3><p>Integration, Sun A, Sun B, Ladder 1, Ladder 2, Ladder 3 + peak, Core, Backbend, Inversion, Savasana. Cards in order with duration and breaths or holds.</p><p class="small">Ladder 2 = Ladder 1 + 2 poses; Ladder 3 adds 4 to 5 plus the peak.</p></div>
+<div class="card"><h3>Class template</h3><p>The section skeleton a class is generated into. v1 ships Siray's format as the default.</p><p class="small">Other teachers save their own skeleton later <span class="guess">guess</span></p></div>
+</div>
+
+<h2>Main flows</h2>
+<p class="lede">Flow A is the launch job; B to E happen inside it; F is the fast follow.</p>
+<div class="grid g3" style="margin-top:14px">
+<div class="card core"><span class="num">A · launch job</span><h3>Generate a class</h3><ol>
+<li>Tap New class</li>
+<li>Pick a start: set the dials (style, focus, chakra, mood, intensity, length), card of the day, or like my last class <span class="guess">guess</span></li>
+<li>Describe the room: level and injuries</li>
+<li>App suggests a peak pose plus 2 or 3 alternatives; keep or swap</li>
+<li>Class appears on the card table, ladders building to the peak</li>
+<li>Reshape, then save</li></ol></div>
+<div class="card"><span class="num">B</span><h3>Reshape on the card table</h3><ol>
+<li>Drag a card within or across sections</li>
+<li>Moving a slider reshuffles unpinned cards; hand-placed cards stay pinned <span class="guess">guess</span></li>
+<li>A move that breaks safe sequencing glows amber with a short reason and a one-tap fix; nothing changes on its own</li>
+<li>Undo is always one tap away</li></ol></div>
+<div class="card"><span class="num">C</span><h3>Swap a pose</h3><ol>
+<li>Tap a card, then Swap</li>
+<li>A fan of alternatives opens: same job, tagged easier, similar or harder</li>
+<li>Preview in place with any new warnings; confirm or cancel</li></ol></div>
+<div class="card"><span class="num">D</span><h3>Study a pose</h3><ol>
+<li>Tap a card to flip it: animation, bandhas and focus points on the body, cues</li>
+<li>Tabs: Teach it (cues, regressions, progressions, watch-outs) and Go deeper (origin, myth, Sanskrit, muscles, mistakes, sources)</li>
+<li>Works from a class and from the library</li></ol></div>
+<div class="card"><span class="num">E</span><h3>Review and take to class</h3><ol>
+<li>Open the class sheet: section by section, timing, key cues, beginner and injury offers</li>
+<li>Print, PDF, or read on phone. Copy to Notion <span class="guess">guess</span></li>
+<li>Mark as taught, which feeds later history</li></ol></div>
+<div class="card"><span class="num">F · fast follow</span><h3>Quick personal flow</h3><ol>
+<li>Tap Practise now</li>
+<li>Pick need, mood, strength and minutes (10, 20, 30) <span class="guess">guess</span></li>
+<li>Get a short flow as cards; guided player later <span class="guess">guess</span></li></ol></div>
+</div>
+
+<h2>Screen map</h2>
+<p class="lede">Eight screens in v1. The card table is the heart; the others feed it or carry its result out. The card of the day on Home can skip setup and open straight onto a generated table.</p>
+<div class="maprow" style="margin-top:18px">
+<div class="node">1 Home<small>card of the day</small></div><div class="arrow">→</div>
+<div class="node">2 New class setup<small>dials, room</small></div><div class="arrow">→</div>
+<div class="node">3 Peak pose picker<small>keep or swap</small></div><div class="arrow">→</div>
+<div class="node core">4 Card table<small>core · drag, pin, swap</small></div><div class="arrow">→</div>
+<div class="node">8 Class sheet<small>print, PDF</small></div>
+</div>
+<div class="side">
+<div class="node">5 Pose card flipped<small>from table or library</small></div>
+<div class="node">6 Pose deep page<small>go deeper</small></div>
+<div class="node">7 Pose library<small>all 50, filters</small></div>
+</div>
+
+<h2>Screens</h2>
+<table>
+<tr><th>#</th><th>Screen</th><th>What it holds</th><th>Key interactions</th></tr>
+<tr><td>1</td><td><b>Home</b></td><td>Upcoming and recent classes, card of the day, New class and (later) Practise now</td><td>Tap the card of the day to build a class around it</td></tr>
+<tr><td>2</td><td><b>New class setup</b></td><td>Three starting points, length, room level, injuries</td><td>One short screen, not a wizard. Sensible defaults for one-tap Generate <span class="guess">guess</span></td></tr>
+<tr><td>3</td><td><b>Peak pose picker</b></td><td>Suggested peak large and animated, 2 or 3 alternatives, why each fits</td><td>Swipe between options, Keep or Swap</td></tr>
+<tr><td>4</td><td><b>Card table</b> (core)</td><td>3D table, one row or fanned stack per section, timings, sliders in a side drawer, warnings on cards</td><td>Drag, drop, pin, flip, swap fan, undo. Desktop and tablet first; phone gets a vertical stack <span class="guess">guess</span></td></tr>
+<tr><td>5</td><td><b>Pose card (flipped)</b></td><td>Front: animation, names. Back: bandhas and focus points on the figure, cues, regressions, progressions, watch-outs</td><td>Opens over the table so the class stays in view</td></tr>
+<tr><td>6</td><td><b>Pose deep page</b></td><td>Origin, myth, Sanskrit, spiritual meaning, muscles, mistakes, sources with page references</td><td>Long calm reading page, illustration pinned at top</td></tr>
+<tr><td>7</td><td><b>Pose library</b></td><td>All 50 cards, filter by family, chakra, intensity, body area, level</td><td>Browse, search, open; add to class when opened from a class</td></tr>
+<tr><td>8</td><td><b>Class sheet</b></td><td>Sections, poses, breaths or holds, key cue per pose, offers, peak and counter poses highlighted</td><td>Print, PDF, mark as taught</td></tr>
+</table>
+<p class="lede" style="margin-top:10px">Also needed but small: sign-in, subscription and paywall, settings, a first-run tour of the card table.</p>
+
+<h2>Version 1 and later</h2>
+<table>
+<tr><th>Area</th><th>v1 (launch)</th><th>Later</th></tr>
+<tr><td>Class planning</td><td>Generate from dials, card of the day or past class; peak suggestion; room level and injuries; 60 min format</td><td>Own templates; 45 and 75 min formats <span class="guess">guess</span></td></tr>
+<tr><td>Card table</td><td>3D drag and drop, pin, swap fan, sliders, sequencing warnings, undo</td><td>Multi-class view; shared tables <span class="guess">guess</span></td></tr>
+<tr><td>Poses</td><td>50 cards with animated loop, cues, bandhas, regressions, progressions, watch-outs, deep page with citations</td><td>More poses; transitions; Sanskrit audio <span class="guess">guess</span></td></tr>
+<tr><td>Take it to class</td><td>Class sheet, print, PDF</td><td>Notion export; phone review mode</td></tr>
+<tr><td>Personal practice</td><td>None</td><td>Quick flow; guided player</td></tr>
+<tr><td>History and growth</td><td>Mark as taught</td><td>Class history; "crow has been your peak 7 times in 3 months"; 4-week rotation nudge</td></tr>
+<tr><td>Library</td><td>Browse and filter the 50</td><td>Learning paths, favourites, notes</td></tr>
+<tr><td>Business</td><td>About $15 a month, free trial <span class="guess">guess</span></td><td>Annual, studio or team plan <span class="guess">guess</span></td></tr>
+</table>
+<p class="lede" style="margin-top:10px">Behind the scenes: AI drafts each pose entry, other models check it against evals to about 95%, then Siray reviews. That pipeline decides when v1 can ship.</p>
+
+<h2>Open questions for Siray</h2>
+<div class="grid g3 qs" style="margin-top:14px">
+<div class="card"><span class="num">1</span><h3>Desktop or phone first?</h3><p>Design the 3D table for laptop or tablet first, with a simpler phone view?</p></div>
+<div class="card"><span class="num">2</span><h3>What does "style" mean?</h3><p>Vinyasa, Hatha, Yin, Ashtanga-inspired? Or fixed to your format in v1?</p></div>
+<div class="card"><span class="num">3</span><h3>Card of the day</h3><p>Random draw, a draw fitting season or moon, or picked from a fan?</p></div>
+<div class="card"><span class="num">4</span><h3>Sliders after editing</h3><p>Hand-placed cards stay pinned, or everything reshuffles?</p></div>
+<div class="card"><span class="num">5</span><h3>Class sheet contents</h3><p>Every cue, or one key cue per pose so it fits one printed page?</p></div>
+<div class="card"><span class="num">6</span><h3>Timing</h3><p>Breaths, minutes, or both per pose?</p></div>
+<div class="card"><span class="num">7</span><h3>Which 50 poses?</h3><p>Start the list from your last few classes?</p></div>
+<div class="card"><span class="num">8</span><h3>Other teachers' formats</h3><p>Editable skeleton in v1, or your format enough to launch?</p></div>
+<div class="card"><span class="num">9</span><h3>Card look</h3><p>A tarot-like portrait card with the illustration filling it?</p></div>
+</div>
+</div>
+</body>
+</html>

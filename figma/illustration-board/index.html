@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga illustration board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: calm, few hues, air
+   IDEA the card table from the app itself: pose cards laid out on a dusk-coloured cloth to pick from
+   PICTURE eight cards, each the same Tree pose sketched in one style direction, breathing gently
+   COLOUR dusk indigo ground in both themes, warm paper cards, saffron accent for picks
+   TYPE Cormorant Garamond for titles + Karla for text
+   LAYOUT modest title over a full-width card grid; picks, questions and sources below; one column on phones */
+:root{color-scheme:dark;--bg:#1c1a36;--bg2:#252246;--ink:#f1ece4;--mute:#bdb6cc;--card:#faf6ef;--cardink:#2a2433;--acc:#f0a93b;--line:#3a3663}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(34px,5vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:600 32px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+h3{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.lede{max-width:66ch;color:var(--mute);margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.table{background:radial-gradient(120% 90% at 50% 0%,#2e2a58 0%,var(--bg) 70%);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px;perspective:1400px}
+.card{background:var(--card);color:var(--cardink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.7);transform:rotate(var(--r,0deg));transition:transform .35s ease,box-shadow .35s ease}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-6px) rotateX(4deg)}
+.card.love{outline:3px solid var(--acc);outline-offset:3px}
+.card.no{opacity:.55}
+.art{aspect-ratio:5/6;display:block;width:100%}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.feel{font-size:15px;margin:0}
+.why{font-size:14px;margin:0;color:#5a5163}
+.refs{font-size:14px;margin:0;padding:0;list-style:none}
+.refs li{margin-top:2px}
+.refs a{color:#7a3f12}
+.react{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.react button{flex:1;min-height:44px;border-radius:10px;border:1px solid #d9cfc0;background:#fff;color:var(--cardink);font:600 14px Karla,sans-serif;cursor:pointer}
+.react button:hover{background:#f3ebdd}
+.react button:focus-visible{outline:3px solid #7a3f12;outline-offset:2px}
+.react button[aria-pressed=true]{background:#2a2433;color:#fff;border-color:#2a2433}
+.drop{border:2px dashed #b9ab95;background:#f4eee4}
+.drop .art{display:grid;place-items:center;text-align:center;padding:20px;color:#5a5163;background:#efe7da;cursor:pointer}
+.drop img{width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.picks{min-height:90px}
+.picks p{margin:4px 0}
+.copy{margin-top:14px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#231a08;font:600 15px Karla,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ol,ul.plain{padding-left:20px;margin:0}
+ol li,ul.plain li{margin-bottom:8px}
+.guess{font-size:15px;color:var(--mute)}
+.breath{animation:breathe 7s ease-in-out infinite;transform-origin:100px 250px;transform-box:view-box}
+.glow{animation:glow 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}45%{transform:scale(1.02,1.035)}}
+@keyframes glow{0%,100%{opacity:.55}45%{opacity:.95}}
+.r2{border-bottom:1px solid var(--line)}
+.r2grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:22px}
+.r2 .card{--r:0deg}
+.ck{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.ck span{color:var(--mute);margin-right:6px}
+.ck button{min-height:44px;padding:0 14px 0 10px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 14px Karla,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ck button i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.ck button[aria-pressed=true]{border-color:var(--ink);background:#36325f}
+.ck button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--ck);vertical-align:-1px}
+@media(prefers-reduced-motion:reduce){.breath,.glow{animation:none}.card{transition:none}}
+@media(max-width:600px){.grid{gap:20px}.card{transform:none}}
+</style>
+</head>
+<body>
+<header class="band wrap">
+<h1>Choosing the look of the pose cards</h1>
+<p class="lede">You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 2 below blends them three ways, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
+</header>
+
+<section class="band r2" aria-label="Round 2 blends">
+<div class="wrap">
+<h2>Round 2: three blends of your loves</h2>
+<div class="ck" id="ck" role="group" aria-label="Chakra colour"><span>Try a chakra colour:</span></div>
+<div class="r2grid" id="r2"></div>
+<p class="note">Tree pose is often linked with the root chakra (grounding), so red is the default. That pairing is my guess from common teaching, not yet checked against your sources.</p>
+</div>
+</section>
+
+<header class="band wrap" style="padding-bottom:0">
+<h2>Round 1: seven directions</h2>
+<p class="lede">Each card shows the same pose, <b>Vrksasana (Tree)</b>, sketched quickly in one style direction so you can compare the feeling side by side. These are rough mood sketches, not final art. Mark each one <b>Love</b>, <b>Maybe</b> or <b>Not for me</b>, and add a photo of the illustration you have at home in the last card.</p>
+</header>
+
+<section class="band table" aria-label="Style directions">
+<div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="tree" viewBox="0 0 200 280">
+<path d="M88 92 C76 72 84 46 100 28 C116 46 124 72 112 92"/>
+<circle cx="100" cy="66" r="13"/>
+<path d="M88 90 Q100 84 112 90 L110 142 Q100 149 90 142 Z"/>
+<path d="M91 140 L95 200 L94 252 L105 252 L104 200 L108 140 Z"/>
+<path d="M106 142 Q130 156 142 178 Q128 190 104 190 L104 181 Q122 180 130 175 Q120 160 104 154 Z"/>
+</symbol>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0"/></filter>
+<radialGradient id="wash" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#f2b9a6" stop-opacity=".75"/><stop offset="1" stop-color="#f2b9a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c7a8"/><stop offset=".6" stop-color="#c9a7d8"/><stop offset="1" stop-color="#8f7fc2"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#e8c66a" stop-opacity=".0"/><stop offset=".62" stop-color="#e8c66a" stop-opacity=".9"/><stop offset=".66" stop-color="#e8c66a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ckwash" cx=".5" cy=".45" r=".5"><stop offset="0" style="stop-color:var(--ck)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--ck)" stop-opacity="0"/></radialGradient>
+<radialGradient id="ckhalo" cx=".5" cy=".5" r=".5"><stop offset=".58" style="stop-color:var(--ck)" stop-opacity="0"/><stop offset=".62" style="stop-color:var(--ck)" stop-opacity=".85"/><stop offset=".68" style="stop-color:var(--ck)" stop-opacity="0"/></radialGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a5c"/><stop offset=".7" stop-color="#6b5aa0"/><stop offset="1" stop-color="#e3a98c"/></linearGradient>
+</defs>
+</svg>
+<div class="grid" id="grid"></div>
+<p class="note">Sketches on this page are my own rough drawings of each direction, made only for comparison. The linked works are references to look at, not art to copy into the app. Your reactions are saved in this browser only.</p>
+</div>
+</section>
+
+<section class="band wrap cols">
+<div class="panel">
+<h2>Your picks so far</h2>
+<div class="picks" id="picks"></div>
+<button class="copy" id="copy" type="button">Copy my picks</button>
+</div>
+<div>
+<h2>Questions for you</h2>
+<ol>
+<li>Which one or two cards made you stop and breathe? Which felt wrong straight away?</li>
+<li>Should the figure have a face and features, or stay faceless and universal?</li>
+<li>Does the myth live inside each card (a small scene, symbol or deity motif), or only in the pose's detail page?</li>
+<li>Paper and ink texture, or clean and digital?</li>
+<li>When you swipe through 50 cards on the table, should they share one background colour, or should colour follow the chakra or mood?</li>
+</ol>
+</div>
+</section>
+
+<section class="band wrap cols">
+<div>
+<h2>Where I guessed</h2>
+<ul class="plain guess">
+<li>I chose these seven directions from your words: calm, cleansing, uplifting, gently sensual, tied to myth, never photographic. Nothing here is based on your piece at home yet.</li>
+<li>I assumed a gentle breathing loop (about 7 seconds) as the motion. Each style animates differently: line art can draw itself, cut paper can drift, miniatures can shimmer.</li>
+<li>The figure is a quick placeholder, not anatomically checked. Final pose art would be checked against Light on Yoga alignment.</li>
+</ul>
+</div>
+<div>
+<h2>How to use the references</h2>
+<ul class="plain guess">
+<li>Historic works (Pahari, Kalighat, Bahr al-Hayat) are museum pieces you can learn from freely; a commissioned artist would make original work in that spirit.</li>
+<li>Living artists and studios (Harriet Lee-Merrion, Juliet Percival, Headspace) are there to name a feeling. Copying their style closely is off limits; hiring one of them is a real option.</li>
+</ul>
+</div>
+</section>
+
+<footer class="band wrap note">Rough sketch board, round 2, 5 December 2026.</footer>
+
+<script>
+{
+const D=[
+{id:"miniature",name:"Garden miniature",r:-1.5,
+feel:"Flat jewel colours, a painted border, a figure in a sacred garden. Feels like a page from an old manuscript.",
+why:"Closest to the myths: Indian court painters already drew yogis and asanas this way, so the look carries the tradition.",
+refs:[["Yoga: The Art of Transformation (Smithsonian)","https://asia.si.edu/research/publications/yoga-the-art-of-transformation"],["Bahr al-Hayat, 1600s asana paintings","https://en.wikipedia.org/wiki/Bahr_al-Hayat"],["Pahari painting at the Met","https://www.metmuseum.org/articles/seeing-the-divine-durga-krishna-pahari-painting"]],
+art:`<rect width="200" height="240" fill="#8e1f1f"/><rect x="10" y="10" width="180" height="220" fill="#e7b24c"/><rect x="18" y="18" width="164" height="204" fill="#4f7a4a"/><path d="M18 180 Q100 165 182 180 L182 222 L18 222Z" fill="#3c5f39"/><g fill="#f4d9a0">${[40,62,150,165].map((x,i)=>`<circle cx="${x}" cy="${40+i*12}" r="3"/>`).join('')}</g><path d="M150 36 a12 12 0 1 0 10 18 a10 10 0 1 1 -10 -18z" fill="#f6e7c1"/><g class="breath"><use href="#tree" x="45" y="22" width="110" height="185" fill="#c98a52" stroke="#3a1d0d" stroke-width="2"/></g>`},
+{id:"kalighat",name:"Brush and wash",r:1.2,
+feel:"One sweeping brush outline, soft colour washes, plain paper ground. Bold yet tender.",
+why:"Kalighat painters drew gods and everyday people in a few confident strokes, so it reads fast on a small card and still feels Indian and spiritual.",
+refs:[["Kalighat painting (V&A)","https://www.vam.ac.uk/articles/kalighat-painting"],["Indian Kalighat paintings (Cleveland Museum of Art)","https://www.clevelandart.org/articles/indian-kalighat-paintings"]],
+art:`<rect width="200" height="240" fill="#f3ead8"/><ellipse cx="100" cy="208" rx="52" ry="7" fill="#d9c7a6"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="#e6c49a" stroke="#2b2118" stroke-width="4.5" stroke-linejoin="round"/></g><path d="M60 40 q8 -10 18 0" stroke="#3b4f8a" stroke-width="3" fill="none"/>`},
+{id:"line",name:"Single breath line",r:-.8,
+feel:"A fine unbroken line on white with one soft watercolour bloom. Quiet, airy, almost meditative.",
+why:"Lightest and calmest. The line can draw itself as the animation, like a breath. Easy to keep consistent across 50 poses.",
+refs:[["Juliet Percival, soft-line yoga cards","https://www.illustrationx.com/news/5440/yoga_for_your_mood"],["Matisse line and form (MoMA)","https://www.moma.org/interactives/exhibitions/2014/matisse/the-cut-outs.html"]],
+art:`<rect width="200" height="240" fill="#ffffff"/><circle class="glow" cx="104" cy="110" r="70" fill="url(#wash)"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="none" stroke="#2f2a33" stroke-width="1.4" stroke-linejoin="round"/></g>`},
+{id:"cutpaper",name:"Cut paper",r:1.6,
+feel:"Hand-cut shapes in strong flat blue with drifting leaf forms. Joyful, bodily, a little sensual.",
+why:"Matisse's late cut-outs are dancing bodies made of pure shape. Perfect for gentle drifting motion and very distinctive for an app.",
+refs:[["Henri Matisse: The Cut-Outs (Tate)","https://www.tate.org.uk/whats-on/tate-modern/exhibition/henri-matisse-cut-outs"],["Blue Nudes","https://en.wikipedia.org/wiki/Blue_Nudes"]],
+art:`<rect width="200" height="240" fill="#f7f2e8"/><g fill="#f2795c"><path d="M22 40 q14 -18 22 2 q10 -16 18 4 q-18 10 -40 -6z"/><path d="M150 170 q16 -20 26 0 q-12 18 -26 0z"/></g><path d="M160 40 q10 20 -4 34 q-8 -18 4 -34z" fill="#f0c43b"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="#2846b8"/></g>`},
+{id:"glow",name:"Grain and glow",r:-1.1,
+feel:"A soft dusk gradient, a warm sun, a simple silhouette and fine grain. Modern and soothing.",
+why:"The language of calm apps people already trust. Cheapest to make and animate well, but the least tied to myth unless we add symbols.",
+refs:[["Headspace identity (It's Nice That)","https://itsnicethat.com/articles/italic-studio-headspace-graphic-design-project-250424"],["Behind the Design: Headspace (Apple)","https://developer.apple.com/news/?id=fkfnhq8u"]],
+art:`<rect width="200" height="240" fill="url(#dusk)"/><circle class="glow" cx="100" cy="84" r="46" fill="#ffe3b0"/><path d="M0 200 Q100 182 200 200 L200 240 L0 240Z" fill="#6c5ea8"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="#4a3b78"/></g><rect width="200" height="240" filter="url(#grain)" opacity=".5"/>`},
+{id:"nouveau",name:"Mythic halo",r:.9,
+feel:"A figure framed by a golden halo and flowing ornament, like an icon or a poster for a goddess.",
+why:"Gives each pose a sense of reverence and story. The halo ring could change colour with the pose's chakra.",
+refs:[["Alphonse Mucha, Zodiaque (Art Institute of Chicago)","https://www.artic.edu/artworks/111986/zodiaque-la-plume"],["Mucha, The Seasons","https://www.artic.edu/artworks/97439/the-seasons"]],
+art:`<rect width="200" height="240" fill="#dfe6d6"/><circle class="glow" cx="100" cy="96" r="78" fill="url(#halo)"/><circle cx="100" cy="96" r="68" fill="none" stroke="#b88a2c" stroke-width="1" stroke-dasharray="2 5"/><path d="M14 230 C40 190 30 150 54 120 M186 230 C160 190 170 150 146 120" stroke="#5d7a5b" stroke-width="2.5" fill="none"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="#f3e3cf" stroke="#2f4a35" stroke-width="2"/></g>`},
+{id:"studio",name:"Quiet studio",r:-1.4,
+feel:"Muted earthy colours, a window of morning light, a plant. Warm, real, approachable.",
+why:"The look of today's best illustrated yoga deck. Friendly to beginners, but it is the closest to what already exists, so less of a standout.",
+refs:[["Harriet Lee-Merrion, Yoga Teacher in a Box","https://harrietleemerrion.substack.com/p/illustrating-yoga-teacher-in-a-box"],["Project page (Heart Agency)","https://www.heartagency.com/projects/yoga-teacher-in-a-box"]],
+art:`<rect width="200" height="240" fill="#ece3d6"/><rect x="118" y="24" width="56" height="80" fill="#f8efd9" stroke="#c9b79c" stroke-width="3"/><path class="glow" d="M118 104 L174 104 L150 210 L60 210Z" fill="#fbe9c3" opacity=".6"/><rect x="0" y="206" width="200" height="34" fill="#c98f6b"/><path d="M28 206 l6 -22 h20 l6 22z" fill="#b5674a"/><path d="M44 184 q-14 -22 -2 -38 q6 18 2 38 q10 -24 22 -26 q-6 20 -22 26z" fill="#6f8a63"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="#7d8f9b"/></g>`}
+];
+const CK=[["Root","#c8423b"],["Sacral","#e8823a"],["Solar plexus","#e2b43a"],["Heart","#5fa35a"],["Throat","#4a9fd1"],["Third eye","#5b5cc0"],["Crown","#a070cf"]];
+const B=[
+{id:"b-dusk",name:"Line at dusk",feel:"The fine single line, drawn in pale gold over a grainy dusk sky, with a chakra-coloured glow rising behind the heart.",why:"Breath line plus Grain and glow. Calm and modern, and the line can draw itself in as the animation.",
+art:`<rect width="200" height="240" fill="url(#dusk)"/><circle class="glow" cx="100" cy="96" r="80" fill="url(#ckwash)"/><path d="M0 206 Q100 192 200 206 L200 240 L0 240Z" fill="#7a6bb2"/><rect width="200" height="240" filter="url(#grain)" opacity=".45"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="none" stroke="#3b2f5e" stroke-width="1.6" stroke-linejoin="round"/></g>`},
+{id:"b-halo",name:"Halo line",feel:"White paper, the fine line figure, a thin golden halo and one soft bloom of chakra colour.",why:"Breath line plus Mythic halo. The most airy and reverent; reads well on a phone and in print.",
+art:`<rect width="200" height="240" fill="#ffffff"/><circle class="glow" cx="100" cy="110" r="74" fill="url(#ckwash)"/><circle cx="100" cy="90" r="64" fill="none" stroke="#c09a3a" stroke-width="1.2"/><circle cx="100" cy="90" r="70" fill="none" stroke="#c09a3a" stroke-width=".8" stroke-dasharray="1.5 5"/><g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="none" stroke="#2f2a33" stroke-width="1.4" stroke-linejoin="round"/></g>`},
+{id:"b-icon",name:"Night icon",feel:"A deep evening sky with grain, a glowing chakra halo and a figure traced in warm light, like a small devotional icon.",why:"All three loves at once, leaning mythic. Most striking on the 3D card table, a little heavier to read.",
+art:`<rect width="200" height="240" fill="url(#night)"/><rect width="200" height="240" filter="url(#grain)" opacity=".5"/><circle class="glow" cx="100" cy="94" r="84" fill="url(#ckhalo)"/><circle cx="100" cy="94" r="62" fill="none" stroke="#f0d28a" stroke-width=".8" stroke-dasharray="2 4"/>${[[30,30],[168,44],[22,120],[176,150],[60,18],[150,16]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.2" fill="#fff3d6"/>`).join("")}<g class="breath"><use href="#tree" x="40" y="14" width="120" height="195" fill="#3a3070" fill-opacity=".55" stroke="#f6dfa4" stroke-width="1.6" stroke-linejoin="round"/></g>`}
+];
+const r2=document.getElementById("r2"),ck=document.getElementById("ck");
+r2.innerHTML=B.map(d=>`<article class="card" id="c-${d.id}"><svg class="art" viewBox="0 0 200 240" role="img" aria-label="${d.name} sketch of Tree pose">${d.art}</svg><div class="body"><h3>${d.name}</h3><p class="feel">${d.feel}</p><p class="why">${d.why}</p><div class="react" role="group" aria-label="Your reaction to ${d.name}">${["love","maybe","no"].map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${{love:"Love",maybe:"Maybe",no:"Not for me"}[k]}</button>`).join("")}</div></div></article>`).join("");
+ck.insertAdjacentHTML("beforeend",CK.map((c,i)=>`<button type="button" data-i="${i}" style="--c:${c[1]}" aria-pressed="${i===0}"><i></i>${c[0]}</button>`).join(""));
+const setCk=i=>{document.documentElement.style.setProperty("--ck",CK[i][1]);ck.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)))};
+ck.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setCk(+b.dataset.i)});
+setCk(0);
+const L={love:"Love",maybe:"Maybe",no:"Not for me"};
+let S=null;try{S=JSON.parse(localStorage.getItem("yb-react")||"null")}catch(e){S=null}
+if(!S||!Object.keys(S).length)S={line:"love",glow:"love",nouveau:"love",miniature:"maybe",kalighat:"no",cutpaper:"no",studio:"no"};
+const save=()=>{try{localStorage.setItem("yb-react",JSON.stringify(S))}catch(e){}};
+const grid=document.getElementById("grid");
+grid.innerHTML=D.map(d=>`<article class="card" id="c-${d.id}" style="--r:${d.r}deg">
+<svg class="art" viewBox="0 0 200 240" role="img" aria-label="${d.name} sketch of Tree pose">${d.art}</svg>
+<div class="body"><h3>${d.name}</h3><p class="feel">${d.feel}</p><p class="why">${d.why}</p>
+<ul class="refs">${d.refs.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join("")}</ul>
+<div class="react" role="group" aria-label="Your reaction to ${d.name}">${Object.keys(L).map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join("")}</div></div></article>`).join("")+
+`<article class="card drop" style="--r:1deg"><label class="art" for="up" id="dz"><span><b>Your illustration at home</b><br>Tap to add a photo of it. It stays in this browser; to share it with me, drop the photo into our thread too.</span></label><input type="file" id="up" accept="image/*">
+<div class="body"><h3>The one you love</h3><p class="feel">The most useful reference of all. Tell me what you feel when you look at it: the colours, the line, the bodies, the mood.</p></div></article>`;
+const picks=document.getElementById("picks");
+const ALL=D.concat(B);
+const render=()=>{
+ ALL.forEach(d=>{const c=document.getElementById("c-"+d.id);c.classList.toggle("love",S[d.id]==="love");c.classList.toggle("no",S[d.id]==="no");
+  c.querySelectorAll(".react button").forEach(b=>b.setAttribute("aria-pressed",String(S[d.id]===b.dataset.k)))});
+ const rows=Object.keys(L).map(k=>{const n=ALL.filter(d=>S[d.id]===k).map(d=>d.name);return n.length?`<p><b>${L[k]}:</b> ${n.join(", ")}</p>`:""}).join("");
+ picks.innerHTML=rows||`<p style="color:var(--mute)">Nothing marked yet. Tap Love, Maybe or Not for me on any card.</p>`;
+};
+const onReact=e=>{const b=e.target.closest(".react button");if(!b)return;const id=b.dataset.id;S[id]=S[id]===b.dataset.k?undefined:b.dataset.k;if(!S[id])delete S[id];save();render()};grid.addEventListener("click",onReact);r2.addEventListener("click",onReact);
+document.getElementById("up").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const img=new Image();img.alt="Your illustration";img.src=URL.createObjectURL(f);const dz=document.getElementById("dz");dz.textContent="";dz.appendChild(img)});
+document.getElementById("copy").addEventListener("click",async e=>{const t=Object.keys(L).map(k=>{const n=ALL.filter(d=>S[d.id]===k).map(d=>d.name);return n.length?L[k]+": "+n.join(", "):""}).filter(Boolean).join("\n")||"No picks yet";
+ try{await navigator.clipboard.writeText(t);e.target.textContent="Copied. Paste it in our thread"}catch(err){e.target.textContent="Copy blocked, type your picks in the thread"}});
+render();
+}
+</script>
+</body>
+</html>

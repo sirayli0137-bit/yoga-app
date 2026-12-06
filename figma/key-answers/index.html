@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga app: key answers so far</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1a36;--ink:#f1ece4;--mute:#bdb6cc;--card:#faf6ef;--cardink:#2a2433;--soft:#5a5163;--acc:#f0a93b;--line:#3a3663}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:48px max(4vw,16px) 64px}
+h1{font:600 48px/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;color:var(--cardink)}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 8px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--cardink);border-radius:14px;padding:20px 22px;box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+.card.wide{grid-column:span 2}
+@media(max-width:900px){.card.wide{grid-column:auto}}
+.card p,.card li{font-size:15px;margin:0}
+.card ul,.card ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a3f12;margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.step{background:#efe6d6;border-radius:10px;padding:8px 10px;font-size:14px;flex:1 1 120px}
+.step b{display:block;font-size:13px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick h3{font:600 14px Karla,sans-serif;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
+.love h3{color:#a5620e}.maybe h3{color:#5b6f3a}.no h3{color:#8a7d8f}
+.pick span{display:block;font-size:15px}
+.no span{color:#8a7d8f;text-decoration:line-through}
+.open{color:var(--soft);font-size:14px;margin-top:10px}
+footer{margin-top:32px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Yoga app: key answers so far</h1>
+<p class="lede">What Siray has decided across the grilling rounds. This page is the single place to check before designing or building anything. It is updated as new answers come in.</p>
+<p class="meta">Last updated 5 December 2026 · Rounds 1 and 2 plus illustration picks</p>
+
+<div class="grid">
+
+<section class="card">
+<span class="tag">Audience and price</span>
+<h2>Who it is for</h2>
+<ul>
+<li>Yoga teachers, especially less experienced ones</li>
+<li>Yogis deepening their own practice</li>
+<li>Paid subscription, about $15 a month</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="tag">Launch priority</span>
+<h2>Class planning first</h2>
+<ul>
+<li>v1 is planning a full class, end to end</li>
+<li>Quick personal flow (need, mood, strength) is a fast follow</li>
+<li>Learning and browsing poses supports both</li>
+<li>Teachers prep beforehand (today in Notion). Not used mid-class; others print or review on phone</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="tag">Content</span>
+<h2>50 poses, gently animated</h2>
+<ul>
+<li>50 poses in v1</li>
+<li>Illustrated, not photos; a gentle loop of the single pose</li>
+<li>Per pose: bandhas, focus points, physical, inspirational and chakra cues, transitions, alternatives</li>
+<li>Deep layer: origin, myth, Sanskrit, meaning, muscles, stretches, common mistakes</li>
+</ul>
+</section>
+
+<section class="card wide">
+<span class="tag">Class format (~60 min)</span>
+<h2>Siray's class skeleton</h2>
+<div class="flow">
+<div class="step"><b>Integration</b>Lying down meditation, 5 to 7 min</div>
+<div class="step"><b>Sun Salutation</b>A and B</div>
+<div class="step"><b>Ladder 1</b>3 poses</div>
+<div class="step"><b>Ladder 2</b>Ladder 1 + 2 poses</div>
+<div class="step"><b>Ladder 3</b>+ 4 to 5 poses, with peak</div>
+<div class="step"><b>Cool-down</b>Core, backbend, inversion</div>
+<div class="step"><b>Savasana</b></div>
+</div>
+<p class="open">Ladders are intensity levels (upper body and leg strength) building easy to medium to high. Not a fixed multi-week series. The app always suggests a peak pose; the teacher can swap it.</p>
+</section>
+
+<section class="card">
+<span class="tag">Quality bar</span>
+<h2>What makes a plan valid</h2>
+<ul>
+<li>Safe sequencing with counter poses</li>
+<li>Builds sensibly to the peak</li>
+<li>Precise cues</li>
+<li>Alignment and origin from reputable sources</li>
+<li>Adapts to the room: beginners, mixed levels, injuries, with regressions, progressions and watch-outs</li>
+</ul>
+</section>
+
+<section class="card wide">
+<span class="tag">Core experience</span>
+<h2>The 3D card table</h2>
+<ul>
+<li>Pose cards you drag and swap in 3D, like physical cards on a table. This is core, because seeing the class matters most for less experienced teachers and yogis</li>
+<li>Sliders (style, focus, chakra, mood) reshape the class</li>
+<li>Pick a card of the day and generate a class around it</li>
+<li>Swap a pose for alternatives that do the same job</li>
+<li>If a drag breaks safe sequencing, the app warns rather than blocks</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="tag">Sources and vetting</span>
+<h2>Trusted sources</h2>
+<ul>
+<li><b>Light on Yoga</b> (Iyengar), most trusted, for alignment</li>
+<li>Pattabhi Jois</li>
+<li>Kino MacGregor</li>
+<li>Own explanations that cite the books are fine</li>
+<li>AI drafts, other models evaluate to about 95%, then Siray reviews</li>
+</ul>
+</section>
+
+<section class="card wide">
+<span class="tag">Illustration direction</span>
+<h2>Art picks from the board</h2>
+<div class="picks">
+<div class="pick love"><h3>Love</h3><span>Single breath line</span><span>Grain and glow</span><span>Mythic halo</span></div>
+<div class="pick maybe"><h3>Maybe</h3><span>Garden miniature</span></div>
+<div class="pick no"><h3>Not for me</h3><span>Brush and wash</span><span>Cut paper</span><span>Quiet studio</span></div>
+</div>
+<p class="open">Round 2 blends of the three loves are on the illustration board page, with a chakra colour switch. Still open: face or faceless, myth on the card or only on the detail page, texture or clean, shared or chakra colours.</p>
+</section>
+
+<section class="card">
+<span class="tag">Later</span>
+<h2>After v1</h2>
+<ul>
+<li>Class history with reminders, for example the same peak 7 times in 3 months</li>
+<li>Nudge for Siray's 4-week class rotation</li>
+<li>Personal quick flows</li>
+</ul>
+</section>
+
+</div>
+<footer>Sources: Yoga app project notes, grilling rounds 1 and 2, illustration board picks. See page 02 for the board and page 03 for flows and screens.</footer>
+</div>
+</body>
+</html>
