@@ -85,6 +85,15 @@ ol li,ul.plain li{margin-bottom:8px}
 .how ol{margin:0}
 @media(max-width:980px){.poses{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.r4grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:24px}
+.r4 .card{--r:0deg}
+.r4 img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9e2d6}
+.r4 .ok,.r4 .off{font-size:14px;margin:0}
+.r4 .off{color:#8a3b1f}
+.r4 .refs{border-top:1px solid #e6ddcf;padding-top:8px}
+.r4 .refs b{font-size:13px;color:#5a5163;font-weight:600}
+@media(max-width:1100px){.r4grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.r4grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.breath,.glow{animation:none}.card{transition:none}}
 @media(max-width:600px){.grid{gap:20px}.card{transform:none}}
 </style>
@@ -92,8 +101,17 @@ ol li,ul.plain li{margin-bottom:8px}
 <body>
 <header class="band wrap">
 <h1>Choosing the look of the pose cards</h1>
-<p class="lede">You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 3, just below, shows six different poses in each of your four shortlisted styles. Round 2 blends your three loves, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
+<p class="lede">Round 4 at the top shows one refined example per style with credited artist references. You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 3, just below, shows six different poses in each of your four shortlisted styles. Round 2 blends your three loves, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
 </header>
+
+<section class="band r2 r4" aria-label="Round 4 refined examples">
+<div class="wrap">
+<h2>Round 4: refined examples and the artists behind each style</h2>
+<p class="lede">One finished-quality example per shortlisted style, generated as original images in your Figma file, with credited work by real artists to compare against. AI drafts still get yoga details wrong, so each card says what works and what a teacher would correct.</p>
+<div class="r4grid" id="r4"></div>
+<p class="note">The four images are original AI-generated drafts, made only to judge style. Linked works belong to their artists: they show a level of craft to aim for, not art to copy. Mucha, the Pahari painters and the Joga Pradipika are historic and public domain; the living artists could be commissioned.</p>
+</div>
+</section>
 
 <section class="band r2 r3" aria-label="Round 3 poses in each style">
 <div class="wrap">
@@ -191,7 +209,7 @@ ol li,ul.plain li{margin-bottom:8px}
 </div>
 </section>
 
-<footer class="band wrap note">Rough sketch board, round 3, 6 December 2026.</footer>
+<footer class="band wrap note">Inspiration board, round 4, 6 December 2026.</footer>
 
 <script>
 {
@@ -300,6 +318,29 @@ const tile=(st,p)=>`<figure class="pose"><svg viewBox="0 0 200 200" role="img" a
 document.getElementById("r3").innerHTML=ST.map(st=>`<div class="srow"><div class="shead"><h3>${st.name}</h3><p>${st.tag}. ${st.note}</p></div><div class="poses">${P.map(p=>tile(st,p)).join("")}</div></div>`).join("");
 const sk=P[5];const pts=sk.s.flatMap(z=>{const a=z[0];return a.length===6?[[a[0],a[1]],[a[2],a[3]],[a[4],a[5]]]:[[a[0],a[1]],[a[2],a[3]]]});
 document.getElementById("skel").innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Pose skeleton for Dancer"><rect width="200" height="200" fill="#f6f1e8"/>${sk.s.map(z=>`<path d="${path(z[0])}" stroke="#9b8fa8" stroke-width="2" fill="none" stroke-dasharray="4 3"/>`).join("")}<circle cx="${sk.h[0]}" cy="${sk.h[1]}" r="${sk.h[2]}" fill="none" stroke="#9b8fa8" stroke-width="2"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#c8423b"/>`).join("")}</svg><figcaption>The Dancer skeleton: joints (red) set once, then every style is drawn over them.</figcaption>`;
+}
+{
+const R=[
+{id:"r4-line",img:"img/line-dancer.jpg",name:"Single breath line",pose:"Dancer, Natarajasana",
+ok:"Fine ink line with varied weight and one watercolour bloom at the heart. Calm, airy and clearly a step up from the sketches.",
+off:"The back arm holding the foot is missing and the lifted leg's shape is off. A teacher would fix the bind and the hip line.",
+refs:[["Shankar Ramakrishnan, Yoga Poses single-line series","https://www.photocircle.net/us/photos/shankar-ramakrishnan/99006-Uthitha-Paatha-angushtasana"],["Juliet Percival, soft-line yoga cards","https://www.illustrationx.com/news/5440/yoga_for_your_mood"]]},
+{id:"r4-glow",img:"img/glow-warrior.jpg",name:"Grain and glow",pose:"Warrior II, Virabhadrasana II",
+ok:"Painterly dusk light, a low sun and rim light on the figure. Very calming and instantly readable as a silhouette.",
+off:"Reads more like a fitness poster than a myth. Adding a symbol or story element would anchor it to the tradition.",
+refs:[["Headspace illustration identity (It's Nice That)","https://itsnicethat.com/articles/italic-studio-headspace-graphic-design-project-250424"],["Behind the Design: Headspace (Apple)","https://developer.apple.com/news/?id=fkfnhq8u"]]},
+{id:"r4-halo",img:"img/halo-tree.jpg",name:"Mythic halo",pose:"Tree, Vrksasana",
+ok:"A forest goddess framed by a golden halo, lotus and vines. The richest mythic feeling of the four.",
+off:"The lifted foot sits close to the knee, which teachers usually cue against. Very ornate, so it may crowd a small card.",
+refs:[["Alphonse Mucha, Zodiaque (public domain)","https://www.artic.edu/artworks/111986/zodiaque-la-plume"],["Agnessaga, screenprints of Indian mythology","https://www.creativeboom.com/inspiration/agnessagas-magical-screenprints-layered-with-indian-mythology-/"],["Ekabhumi Charles Ellik, Shakti goddess art","https://soundstrue.com/products/the-shakti-coloring-book"]]},
+{id:"r4-mini",img:"img/miniature-lotus.jpg",name:"Garden miniature",pose:"Lotus, Padmasana",
+ok:"Jewel colours, a painted border, a riverbank at twilight. Feels like a museum page and ties straight into yoga's history.",
+off:"The crescent moon and tiger skin are Shiva's emblems. Deity symbols need care and should match each pose's real story.",
+refs:[["Joga Pradipika, 1830 paintings of 84 asanas (Public Domain Review)","https://publicdomainreview.org/collection/hatha-yoga-images-from-the-joga-pradipika/"],["Olivia Fraser, contemporary miniature-technique meditative art","https://ocula.com/art-galleries/sundaram-tagore/exhibitions/olivia-fraser-a-journey-within/"],["Kalyan Joshi, Vrikshasana in Phad painting","https://memeraki.com/products/vrikshasana-in-phad-by-kalyan-joshi"],["Yoga: The Art of Transformation (Smithsonian)","https://asia.si.edu/research/publications/yoga-the-art-of-transformation"]]}
+];
+document.getElementById("r4").innerHTML=R.map(d=>`<article class="card" id="c-${d.id}"><img src="${d.img}" alt="${d.name} example: ${d.pose}" loading="lazy"><div class="body"><h3>${d.name}</h3><p class="why">${d.pose}</p><p class="ok">${d.ok}</p><p class="off">${d.off}</p><ul class="refs"><li><b>Artists to look at</b></li>${d.refs.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join("")}</ul><div class="react" role="group" aria-label="Your reaction to ${d.name} example">${["love","maybe","no"].map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join("")}</div></div></article>`).join("");
+R.forEach(d=>ALL.push({id:d.id,name:d.name+" (refined)"}));
+document.getElementById("r4").addEventListener("click",onReact);
 }
 render();
 }
