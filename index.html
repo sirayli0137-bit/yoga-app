@@ -85,6 +85,7 @@ ol li,ul.plain li{margin-bottom:8px}
 .how ol{margin:0}
 @media(max-width:980px){.poses{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.r5grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:24px}
 .r4grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:24px}
 .r4 .card{--r:0deg}
 .r4 img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9e2d6}
@@ -94,6 +95,9 @@ ol li,ul.plain li{margin-bottom:8px}
 .r4 .refs b{font-size:13px;color:#5a5163;font-weight:600}
 @media(max-width:1100px){.r4grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.r4grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1200px){.r5grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.r5grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.r5grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.breath,.glow{animation:none}.card{transition:none}}
 @media(max-width:600px){.grid{gap:20px}.card{transform:none}}
 </style>
@@ -101,8 +105,17 @@ ol li,ul.plain li{margin-bottom:8px}
 <body>
 <header class="band wrap">
 <h1>Choosing the look of the pose cards</h1>
-<p class="lede">Round 4 at the top shows one refined example per style with credited artist references. You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 3, just below, shows six different poses in each of your four shortlisted styles. Round 2 blends your three loves, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
+<p class="lede">Round 5 at the top shows five blends of the fine line and a glowing 3D halo. Round 4 shows one refined example per style with credited artist references. You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 3, just below, shows six different poses in each of your four shortlisted styles. Round 2 blends your three loves, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
 </header>
+
+<section class="band r2 r4" aria-label="Round 5 line and halo options">
+<div class="wrap">
+<h2>Round 5: five ways to blend the fine line with a glowing 3D halo</h2>
+<p class="lede">Each option mixes the Single breath line with the Mythic halo goddess, and gives the halo real depth and glow. They differ in how the halo is made and how much ornament surrounds the figure, so you can pick the feel first and the pose later.</p>
+<div class="r5grid" id="r5"></div>
+<p class="note">Original AI-generated drafts in your Figma file, for judging style only. Pose details still need a teacher's correction before anything is final.</p>
+</div>
+</section>
 
 <section class="band r2 r4" aria-label="Round 4 refined examples">
 <div class="wrap">
@@ -209,7 +222,7 @@ ol li,ul.plain li{margin-bottom:8px}
 </div>
 </section>
 
-<footer class="band wrap note">Inspiration board, round 4, 6 December 2026.</footer>
+<footer class="band wrap note">Inspiration board, round 5, 6 December 2026.</footer>
 
 <script>
 {
@@ -341,6 +354,28 @@ refs:[["Joga Pradipika, 1830 paintings of 84 asanas (Public Domain Review)","htt
 document.getElementById("r4").innerHTML=R.map(d=>`<article class="card" id="c-${d.id}"><img src="${d.img}" alt="${d.name} example: ${d.pose}" loading="lazy"><div class="body"><h3>${d.name}</h3><p class="why">${d.pose}</p><p class="ok">${d.ok}</p><p class="off">${d.off}</p><ul class="refs"><li><b>Artists to look at</b></li>${d.refs.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join("")}</ul><div class="react" role="group" aria-label="Your reaction to ${d.name} example">${["love","maybe","no"].map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join("")}</div></div></article>`).join("");
 R.forEach(d=>ALL.push({id:d.id,name:d.name+" (refined)"}));
 document.getElementById("r4").addEventListener("click",onReact);
+}
+{
+const O=[
+{id:"r5-a",img:"img/opt-a-mountain.jpg",name:"A. Gilded line",pose:"Mountain with prayer hands, Tadasana",
+ok:"Pure fine line on ivory with a polished gold ring and light rays. The quietest, and the easiest to keep consistent across 50 poses.",
+off:"Very minimal, so the myth comes only from the halo and lotus. The pose is clean and accurate."},
+{id:"r5-b",img:"img/opt-b-lotus.jpg",name:"B. Night line",pose:"Lotus, Padmasana",
+ok:"A glowing gold line on a starry indigo sky, a translucent sphere halo and a lit heart point. The most mystical, and striking on a dark card table.",
+off:"The legs read more like Easy Seat than full Lotus. The heart glow could become the chakra marker."},
+{id:"r5-c",img:"img/opt-c-tree.jpg",name:"C. Line goddess in an arch",pose:"Tree, Vrksasana",
+ok:"Closest to your number 3: flowing hair and dress, a fine gold lotus arch and a patterned glowing halo, but lighter and airier.",
+off:"The lifted foot is at the knee again, and the shading makes it less of a pure line drawing."},
+{id:"r5-d",img:"img/opt-d-warrior.jpg",name:"D. Watercolour light",pose:"Warrior II, Virabhadrasana II",
+ok:"The halo becomes a soft glowing sun of watercolour that could take each chakra's colour. Warm and uplifting.",
+off:"The halo reads more like a sun than a sacred ring. The pose is close; the front foot angle needs a check."},
+{id:"r5-e",img:"img/opt-e-dancer.jpg",name:"E. Gold leaf relief",pose:"Dancer, Natarajasana",
+ok:"An embossed gold-leaf disc with sacred geometry and a soft glow, behind a fine-line figure on textured paper. Rich and tactile.",
+off:"The lifted leg is far too straight and high, and the torso twists. A teacher would redraw the pose."}
+];
+document.getElementById("r5").innerHTML=O.map(d=>`<article class="card" id="c-${d.id}"><img src="${d.img}" alt="${d.name}: ${d.pose}" loading="lazy"><div class="body"><h3>${d.name}</h3><p class="why">${d.pose}</p><p class="ok">${d.ok}</p><p class="off">${d.off}</p><div class="react" role="group" aria-label="Your reaction to ${d.name}">${["love","maybe","no"].map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join("")}</div></div></article>`).join("");
+O.forEach(d=>ALL.push({id:d.id,name:d.name}));
+document.getElementById("r5").addEventListener("click",onReact);
 }
 render();
 }
