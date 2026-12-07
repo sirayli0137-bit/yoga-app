@@ -85,6 +85,21 @@ ol li,ul.plain li{margin-bottom:8px}
 .how ol{margin:0}
 @media(max-width:980px){.poses{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:900px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.guide{grid-template-columns:minmax(0,1fr)}}
+.guide>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.guide h3{font-size:21px;margin-bottom:6px}
+.guide p{margin:0;font-size:15px;color:var(--mute)}
+.guide p b{color:var(--ink);font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.sw i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.tmpl{margin-top:18px;background:#14122c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tmpl pre{margin:8px 0 0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;color:#e9dfc6}
+.r6grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:900px){.r6grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.r6grid{grid-template-columns:minmax(0,1fr)}}
 .r5grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:24px}
 .r4grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:24px}
 .r4 .card{--r:0deg}
@@ -105,8 +120,28 @@ ol li,ul.plain li{margin-bottom:8px}
 <body>
 <header class="band wrap">
 <h1>Choosing the look of the pose cards</h1>
-<p class="lede">Round 5 at the top shows five blends of the fine line and a glowing 3D halo. Round 4 shows one refined example per style with credited artist references. You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 3, just below, shows six different poses in each of your four shortlisted styles. Round 2 blends your three loves, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
+<p class="lede">The Night line style guide and six-pose test are at the top. Round 5 shows five blends of the fine line and a glowing 3D halo. Round 4 shows one refined example per style with credited artist references. You loved <b>Single breath line</b>, <b>Grain and glow</b> and <b>Mythic halo</b>. Round 3, just below, shows six different poses in each of your four shortlisted styles. Round 2 blends your three loves, and lets you try each chakra's colour on the halo and glow. Round 1 is further down with your picks kept.</p>
 </header>
+
+<section class="band r2 r4" aria-label="Night line style guide and pose test">
+<div class="wrap">
+<h2>Night line: style guide v1 and six-pose test</h2>
+<p class="lede">Your pick, written down as rules so every pose card comes out the same, then tested on six very different poses. All six were generated from the one prompt template below; only the pose description and chakra point change.</p>
+<div class="guide">
+<div><h3>Ground</h3><p><b>Deep indigo night sky</b>, about #14123a to #2a2160, with fine scattered stars and a faint violet nebula. No horizon, except a soft floor glow when the pose is grounded upside down.</p></div>
+<div><h3>Figure</h3><p><b>One continuous pale-gold line</b> (about #f3d58a), even fine weight, soft outer glow, no fill. Natural adult proportions, hair in a low bun, a calm face with eyes closed.</p></div>
+<div><h3>Halo</h3><p><b>A translucent violet sphere with a bright gold ring inside</b>, always centred on the head and following it, so it sits on the floor in Headstand. Roughly three head-widths across.</p></div>
+<div><h3>Chakra point</h3><p><b>One small glowing dot</b> at the chakra the pose is linked with, in that chakra's colour.</p><div class="sw">
+<span style="--c:#e0453a"><i></i>Root</span><span style="--c:#f08a3a"><i></i>Sacral</span><span style="--c:#f2c94c"><i></i>Solar plexus</span><span style="--c:#4fd18b"><i></i>Heart</span><span style="--c:#4aa8f0"><i></i>Throat</span><span style="--c:#6f6cf0"><i></i>Third eye</span><span style="--c:#b07cf0"><i></i>Crown</span></div></div>
+<div><h3>Card and motion</h3><p><b>4:5 card, figure centred</b> with a tenth of the width as margin, no text or frame on the art. When a card opens, the line draws itself in; then the halo breathes about every 7 seconds and the chakra point gently pulses.</p></div>
+<div><h3>Open decisions for you</h3><p><b>Clothing:</b> the figure reads as an unclothed outline. For a teaching app I'd add fitted top and legging seam lines. <b>Chakra per pose:</b> my mapping is a guess from common teaching, to check against your sources.</p></div>
+</div>
+<div class="tmpl"><b>Prompt template used for all six</b><pre>Night line style: deep indigo night sky with fine scattered stars and faint violet nebula texture. A woman drawn only as one elegant continuous line in luminous pale gold, fine even weight, softly glowing, no fill, fitted outline only, hair in a low bun, serene face with eyes closed. Behind her head a translucent three-dimensional sphere halo of soft violet-gold light with a brighter gold ring inside it. Calm, mystical, minimal, centred, generous space, no text, no frame.
+Pose: [Sanskrit and English name, view, alignment in plain words]. One small glowing [colour] energy point at [chakra location].</pre></div>
+<div class="r6grid" id="r6"></div>
+<p class="note">Original AI-generated drafts in your Figma file. Mark anything a teacher would correct; the fixes go back into the pose descriptions so the next batch comes out right.</p>
+</div>
+</section>
 
 <section class="band r2 r4" aria-label="Round 5 line and halo options">
 <div class="wrap">
@@ -222,7 +257,7 @@ ol li,ul.plain li{margin-bottom:8px}
 </div>
 </section>
 
-<footer class="band wrap note">Inspiration board, round 5, 6 December 2026.</footer>
+<footer class="band wrap note">Inspiration board, Night line style guide v1, 7 December 2026.</footer>
 
 <script>
 {
@@ -376,6 +411,19 @@ off:"The lifted leg is far too straight and high, and the torso twists. A teache
 document.getElementById("r5").innerHTML=O.map(d=>`<article class="card" id="c-${d.id}"><img src="${d.img}" alt="${d.name}: ${d.pose}" loading="lazy"><div class="body"><h3>${d.name}</h3><p class="why">${d.pose}</p><p class="ok">${d.ok}</p><p class="off">${d.off}</p><div class="react" role="group" aria-label="Your reaction to ${d.name}">${["love","maybe","no"].map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join("")}</div></div></article>`).join("");
 O.forEach(d=>ALL.push({id:d.id,name:d.name}));
 document.getElementById("r5").addEventListener("click",onReact);
+}
+{
+const N=[
+{id:"nl-tree",img:"img/nl-tree.jpg",name:"Tree",sa:"Vrksasana, balance",ck:"Root",ok:"Halo, line and glow all hold. Reads instantly as Tree.",off:"The lifted foot rests near the knee, not high on the inner thigh. The root point sits at the belly rather than the base of the spine."},
+{id:"nl-triangle",img:"img/nl-triangle.jpg",name:"Triangle",sa:"Utthita Trikonasana, standing",ck:"Solar plexus",ok:"The top arm reaching up through the halo is beautiful, and the gaze is right.",off:"The torso barely extends over the front leg and the front foot isn't clearly turned out; it reads more like a wide side bend."},
+{id:"nl-fold",img:"img/nl-fold.jpg",name:"Seated forward fold",sa:"Paschimottanasana, forward fold",ck:"Sacral",ok:"Legs straight, feet flexed, hands to feet. The most accurate of the six.",off:"The back rounds; Light on Yoga asks for a longer spine leading with the chest."},
+{id:"nl-camel",img:"img/nl-camel.jpg",name:"Camel",sa:"Ustrasana, backbend",ck:"Heart",ok:"Hands on heels, open chest and the heart point in green work well together.",off:"The hips sit back behind the knees; thighs should be vertical with hips over knees."},
+{id:"nl-headstand",img:"img/nl-headstand.jpg",name:"Headstand",sa:"Salamba Sirsasana, inversion",ck:"Crown",ok:"The halo landing on the floor around the head, with a soft reflection, is a lovely moment.",off:"The forearm base and interlaced hands are unclear, so the setup isn't teachable from the image."},
+{id:"nl-lotus",img:"img/nl-lotus.jpg",name:"Lotus",sa:"Padmasana, seated",ck:"Third eye",ok:"Closer to full Lotus than before, with the third-eye point between the brows.",off:"The feet still sit low; they should rest high on the opposite thighs with soles facing up."}
+];
+document.getElementById("r6").innerHTML=N.map(d=>`<article class="card" id="c-${d.id}"><img src="${d.img}" alt="Night line ${d.name}" loading="lazy"><div class="body"><h3>${d.name}</h3><p class="why">${d.sa} · ${d.ck} point</p><p class="ok">${d.ok}</p><p class="off">${d.off}</p><div class="react" role="group" aria-label="Your reaction to ${d.name}">${["love","maybe","no"].map(k=>`<button type="button" data-id="${d.id}" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join("")}</div></div></article>`).join("");
+N.forEach(d=>ALL.push({id:d.id,name:"Night line "+d.name}));
+document.getElementById("r6").addEventListener("click",onReact);
 }
 render();
 }
